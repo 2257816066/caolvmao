@@ -1,4 +1,6 @@
-# OpenClaw Skills Collection
+# 草履猫 (CaoLvMao) - OpenClaw Skills Collection
+
+> 🐱 草履猫 - 像草履虫一样简单，像猫一样灵活
 
 一组解决原生OpenClaw核心痛点的标准化Skill文件，可直接挂载使用。
 
@@ -16,10 +18,10 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/2257816066/openclaw-skills.git
+git clone https://github.com/2257816066/caolvmao.git
 
 # 复制到OpenClaw skills目录
-cp -r openclaw-skills/*/ ~/.openclaw/skills/
+cp -r caolvmao/*/ ~/.openclaw/skills/
 
 # 重载技能
 openclaw skills reload
@@ -127,7 +129,7 @@ skills:
 ## 📁 文件结构
 
 ```
-openclaw-skills/
+caolvmao/
 ├── README.md
 ├── agent-mail-skill/
 │   └── SKILL.md          # 8.7 KB, 294行
