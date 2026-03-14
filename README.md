@@ -11,6 +11,7 @@
 | [Agent Mail](agent-mail-skill/) | 📧 | AI专属邮件通信 | 原生邮件易封号限流 |
 | [QMD](qmd-skill/) | 🔍 | 高性能记忆检索 | 原生检索效率差、Token成本高 |
 | [Agent Browser](agent-browser-skill/) | 🌐 | 浏览器自动化 | 网页浏览Token消耗巨大 |
+| [Humanizer-All](humanizer-all-skill/) | 📝 | AI写作去痕 | AI生成痕迹明显、缺乏真人质感 |
 
 ## 🚀 快速开始
 
@@ -126,6 +127,54 @@ skills:
 用Agent Browser打开 https://example.com 并提取主要内容
 ```
 
+---
+
+### 4. Humanizer-All Skill
+
+**功能**: 全功能AI写作去痕，让文本具备真人质感
+
+**核心能力**:
+- 24种AI痕迹检测（4大类）
+- 5维度质量评分系统
+- 中英文双场景适配
+- 「直话直说，不说教，不装专家」真人准则
+- 彻底消除AI套话、八股黑话、刻板结构
+
+**核心准则**:
+- ✅ 用第一人称拉近距离
+- ✅ 句子自然，能长能短
+- ✅ 动词直白不绕弯
+- ✅ 适度使用口语词
+- ✅ 加入个人小态度
+- ✅ 结尾干净利落
+
+**安装依赖**:
+```bash
+# 无需额外依赖，纯Prompt工程实现
+```
+
+**配置**:
+```yaml
+# ~/.openclaw/config.yaml
+skills:
+  humanizer-all:
+    default_language: "auto"  # auto/zh/en
+    strict_mode: true
+```
+
+**使用示例**:
+```
+/humanizer-all 此外，值得注意的是，这个项目的成功至关重要...
+```
+
+**输出示例**:
+```
+【质量评分】总分: 15/50 | 判定: 深度改写
+
+【改写后】
+说实话，这个项目确实不容易。我参与过类似的事，知道中间有多少坑...
+```
+
 ## 📁 文件结构
 
 ```
@@ -135,11 +184,13 @@ caolvmao/
 │   └── SKILL.md          # 8.7 KB, 294行
 ├── qmd-skill/
 │   └── SKILL.md          # 12.5 KB, 400行
-└── agent-browser-skill/
-    └── SKILL.md          # 16.8 KB, 591行
+├── agent-browser-skill/
+│   └── SKILL.md          # 16.8 KB, 591行
+└── humanizer-all-skill/
+    └── SKILL.md          # 5.7 KB, 250行
 ```
 
-**总计**: 38 KB | 1,285 行代码
+**总计**: 44 KB | 1,500+ 行代码
 
 ## ✅ 规范合规
 
@@ -154,6 +205,7 @@ caolvmao/
 - **Agent Mail**: 限流保护、提示注入防护
 - **QMD**: 完全本地运行，数据不出设备
 - **Agent Browser**: 域名黑白名单、CSP合规、指纹随机化
+- **Humanizer-All**: 内容安全审查、隐私保护、无外部API依赖
 
 ## 📄 License
 
