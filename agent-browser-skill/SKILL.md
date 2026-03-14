@@ -52,12 +52,13 @@ metadata:
 ### 第一步：安装
 
 ```bash
+# 安装网页浏览命令行工具
 npm install -g agent-browser
 
-# 可选：安装浏览器依赖（调试用）
+# 可选：安装浏览器依赖（用于调试用）
 agent-browser install --with-deps
 
-# 验证
+# 验证安装是否成功
 agent-browser --version
 ```
 
@@ -85,13 +86,13 @@ skills:
 ### 第三步：启用Skill
 
 ```bash
-# 复制到skills目录
+# 复制技能文件夹到OpenClaw技能目录
 cp -r agent-browser-skill ~/.openclaw/skills/
 
-# 刷新
+# 重新加载技能列表
 openclaw skills reload
 
-# 验证
+# 验证技能是否安装成功
 openclaw skills list | grep agent-browser
 ```
 
@@ -134,36 +135,42 @@ openclaw skills list | grep agent-browser
 ### 打开网页
 
 ```bash
+# 打开网页（设置30秒超时）
 agent-browser open "https://example.com" --timeout 30000
 ```
 
 ### 提取内容
 
 ```bash
-agent-browser snapshot -c  # 精简内容模式
+# 提取网页内容（精简模式，只保留正文）
+agent-browser snapshot -c
 ```
 
 ### 点击元素
 
 ```bash
-agent-browser click @e5  # 点击第5个元素
+# 点击页面上的第5个元素
+agent-browser click @e5
 ```
 
 ### 填写表单
 
 ```bash
+# 在第3个输入框中填写内容
 agent-browser type @e3 "要输入的内容"
 ```
 
 ### 截图
 
 ```bash
+# 截取整个网页的截图
 agent-browser screenshot --full-page
 ```
 
 ### 关闭浏览器
 
 ```bash
+# 关闭浏览器
 agent-browser close
 ```
 

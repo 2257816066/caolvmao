@@ -47,9 +47,10 @@ metadata:
 ### 第一步：安装工具
 
 ```bash
+# 安装邮件助手命令行工具
 npm install -g agent-mail-cli
 
-# 验证
+# 验证安装是否成功
 agent-mail --version
 ```
 
@@ -81,13 +82,13 @@ skills:
 ### 第四步：启用Skill
 
 ```bash
-# 复制到skills目录
+# 复制技能文件夹到OpenClaw技能目录
 cp -r agent-mail-skill ~/.openclaw/skills/
 
-# 刷新
+# 重新加载技能列表
 openclaw skills reload
 
-# 验证
+# 验证技能是否安装成功
 openclaw skills list | grep agent-mail
 ```
 
@@ -130,39 +131,43 @@ openclaw skills list | grep agent-mail
 ### 发送邮件
 
 ```bash
+# 发送邮件
 agent-mail send \
-  --to "recipient@example.com" \
-  --subject "邮件主题" \
-  --body "邮件正文" \
-  --from "你的发件邮箱" \
-  --api-key "你的API密钥"
+  --to "recipient@example.com" \      # 收件人邮箱
+  --subject "邮件主题" \               # 邮件主题
+  --body "邮件正文" \                  # 邮件正文内容
+  --from "你的发件邮箱" \              # 发件人邮箱
+  --api-key "你的API密钥"              # API密钥
 ```
 
 ### 搜索邮件
 
 ```bash
+# 搜索邮件
 agent-mail search \
-  --query "from:github.com is:unread" \
-  --limit 20 \
-  --api-key "你的API密钥"
+  --query "from:github.com is:unread" \  # 搜索条件：来自github.com且未读
+  --limit 20 \                           # 最多返回20封
+  --api-key "你的API密钥"                # API密钥
 ```
 
 ### 获取详情
 
 ```bash
+# 获取邮件详情
 agent-mail get \
-  --id "msg_xxxxxxxx" \
-  --summary true \
-  --api-key "你的API密钥"
+  --id "msg_xxxxxxxx" \       # 邮件ID
+  --summary true \            # 生成摘要
+  --api-key "你的API密钥"     # API密钥
 ```
 
 ### 转发邮件
 
 ```bash
+# 转发邮件
 agent-mail forward \
-  --id "msg_xxxxxxxx" \
-  --to "backup@example.com" \
-  --api-key "你的API密钥"
+  --id "msg_xxxxxxxx" \          # 要转发的邮件ID
+  --to "backup@example.com" \    # 转发到哪个邮箱
+  --api-key "你的API密钥"        # API密钥
 ```
 
 ---

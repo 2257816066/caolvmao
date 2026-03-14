@@ -52,16 +52,16 @@ metadata:
 ### 第一步：安装Python和QMD
 
 ```bash
-# Ubuntu/Debian
+# Ubuntu/Debian系统安装Python
 sudo apt update && sudo apt install python3 python3-pip
 
-# macOS
+# macOS系统安装Python
 brew install python@3.11
 
-# 安装QMD
+# 安装QMD命令行工具
 pip3 install qmd-cli
 
-# 验证
+# 验证安装是否成功
 qmd --version
 ```
 
@@ -71,11 +71,11 @@ qmd --version
 # 创建数据目录
 mkdir -p ~/.openclaw/qmd
 
-# 初始化
+# 初始化向量数据库
 qmd init \
-  --data-dir ~/.openclaw/qmd \
-  --embedding-model "sentence-transformers/all-MiniLM-L6-v2" \
-  --vector-dim 384
+  --data-dir ~/.openclaw/qmd \                                    # 数据存放目录
+  --embedding-model "sentence-transformers/all-MiniLM-L6-v2" \    # 使用的AI模型
+  --vector-dim 384                                                # 向量维度
 ```
 
 ### 第三步：配置OpenClaw
@@ -96,19 +96,19 @@ skills:
 ### 第四步：启用Skill
 
 ```bash
-# 复制到skills目录
+# 复制技能文件夹到OpenClaw技能目录
 cp -r qmd-skill ~/.openclaw/skills/
 
 # 导入现有记忆（可选）
 qmd import \
-  --source ~/.openclaw/memory \
-  --format openclaw-memory \
-  --data-dir ~/.openclaw/qmd
+  --source ~/.openclaw/memory \      # 记忆文件来源目录
+  --format openclaw-memory \         # 文件格式
+  --data-dir ~/.openclaw/qmd         # 目标数据目录
 
-# 刷新
+# 重新加载技能列表
 openclaw skills reload
 
-# 测试
+# 测试搜索功能
 qmd search "测试" --top-k 3 --data-dir ~/.openclaw/qmd
 ```
 
@@ -151,36 +151,40 @@ qmd search "测试" --top-k 3 --data-dir ~/.openclaw/qmd
 ### 基础搜索
 
 ```bash
+# 基础语义搜索
 qmd search "查询内容" \
-  --data-dir ~/.openclaw/qmd \
-  --top-k 5 \
-  --threshold 0.7 \
-  --format json
+  --data-dir ~/.openclaw/qmd \      # 数据目录
+  --top-k 5 \                       # 返回前5个结果
+  --threshold 0.7 \                 # 相似度阈值（0-1）
+  --format json                     # 输出格式
 ```
 
 ### 按时间筛选
 
 ```bash
+# 按时间范围搜索
 qmd search "项目会议" \
-  --data-dir ~/.openclaw/qmd \
-  --after "2024-01-01" \
-  --before "2024-12-31" \
-  --top-k 10
+  --data-dir ~/.openclaw/qmd \      # 数据目录
+  --after "2024-01-01" \            # 开始日期
+  --before "2024-12-31" \           # 结束日期
+  --top-k 10                        # 返回前10个结果
 ```
 
 ### 添加新记忆
 
 ```bash
+# 添加新记忆到索引
 qmd add \
-  --content "需要记住的内容" \
-  --tags "项目,重要" \
-  --source "conversation" \
-  --data-dir ~/.openclaw/qmd
+  --content "需要记住的内容" \      # 记忆内容
+  --tags "项目,重要" \              # 标签（逗号分隔）
+  --source "conversation" \         # 来源
+  --data-dir ~/.openclaw/qmd        # 数据目录
 ```
 
 ### 查看统计
 
 ```bash
+# 查看索引统计信息
 qmd stats --data-dir ~/.openclaw/qmd
 ```
 
